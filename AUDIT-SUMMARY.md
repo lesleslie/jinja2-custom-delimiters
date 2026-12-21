@@ -239,4 +239,4 @@ The plugin is now **production-ready** with only minor issues remaining. The rem
 
 ---
 
-**Full Audit Report:** See `CRITICAL-AUDIT-REPORT-2025.md` for detailed analysis.
+**Current audit:** See `docs/audit-1.0.4.md` for the current pre-update audit.

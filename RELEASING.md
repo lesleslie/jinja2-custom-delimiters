@@ -11,7 +11,7 @@ Canonical 11-phase release process. Follow phases in order.
 
 ## Phase 1 — Audit ingestion
 
-- Read `AUDIT-SUMMARY.md`, `CRITICAL-AUDIT-REPORT-2025.md`, `FIXES-COMPLETED.md`, `TEST-FIXES-SUMMARY.md`
+- Read `AUDIT-SUMMARY.md`, `TEST-FIXES-SUMMARY.md`, and `docs/audit-1.0.4.md`
 - Read full commit log since last release
 - Verify which open criticals still apply
 
