@@ -96,6 +96,22 @@ public class Jinja2DelimitersConfigurableTest extends BasePlatformTestCase {
         );
     }
 
+    public void testUnlicensedPanel_isModifiedAndResetAreSafe() {
+        LicenseGate.setChecker(new LicenseChecker() {
+            @Override
+            public Boolean isLicensed() { return Boolean.FALSE; }
+            @Override
+            public void requestLicense(String message) { /* no-op for test */ }
+        });
+        LicenseGate.resetStateForTesting();
+
+        Jinja2DelimitersConfigurable configurable = new Jinja2DelimitersConfigurable();
+        configurable.createComponent();
+
+        assertFalse("Unlicensed panel has no editable fields", configurable.isModified());
+        configurable.reset(); // Must not throw while UI fields are uninitialized
+    }
+
     /**
      * Counterpart: when licensed (or first-launch permissive), createComponent()
      * returns the mainPanel with the delimiter fields — not the unlicensedPanel.

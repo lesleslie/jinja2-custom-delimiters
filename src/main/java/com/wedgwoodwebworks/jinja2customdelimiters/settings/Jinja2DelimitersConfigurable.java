@@ -166,6 +166,9 @@ public class Jinja2DelimitersConfigurable implements Configurable {
 
     @Override
     public boolean isModified() {
+        if (mainPanel == null) {
+            return false;
+        }
         Jinja2DelimitersSettings settings = Jinja2DelimitersSettings.getInstance();
         return !blockStartField.getText().equals(settings.getBlockStartString()) ||
                !blockEndField.getText().equals(settings.getBlockEndString()) ||
@@ -181,6 +184,10 @@ public class Jinja2DelimitersConfigurable implements Configurable {
     public void apply() throws ConfigurationException {
         if (!LicenseGate.ensureLicensed("settings changes in Jinja2 Custom Delimiters")) {
             throw new ConfigurationException("A valid JetBrains Marketplace license is required to apply these settings.");
+        }
+
+        if (mainPanel == null) {
+            return;
         }
 
         // Validate all delimiter inputs before applying
@@ -299,6 +306,9 @@ public class Jinja2DelimitersConfigurable implements Configurable {
 
     @Override
     public void reset() {
+        if (mainPanel == null) {
+            return;
+        }
         Jinja2DelimitersSettings settings = Jinja2DelimitersSettings.getInstance();
         blockStartField.setText(settings.getBlockStartString());
         blockEndField.setText(settings.getBlockEndString());

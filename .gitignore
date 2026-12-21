@@ -162,7 +162,7 @@ docs/assets/images/.scratch/**
 
 # IntelliJ Platform / Gradle runtime artifacts
 .gradle/
-.intellijPlatform/sandbox/
+.intellijPlatform/
 .jbeval/
 
 # Crackerjack runtime artifacts (per bodai-canonical-gitignore-runtime-artifacts.md)

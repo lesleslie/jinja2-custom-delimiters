@@ -4,6 +4,31 @@
 
 ## [Unreleased]
 
+## [2026.2.2] - 2026-12-21
+
+### Changed
+
+- Widened platform support from PyCharm 2025.2–2025.3 to PyCharm 2025.2–2026.x
+- Bumped Java toolchain to 25 (Azul Zulu) for 2026.2 platform
+- Hardened license-check failure mode: any failure (network, endpoint moved, cert expired) now surfaces as a loud error with actionable guidance
+- Bumped IntelliJ Platform Gradle Plugin to 2.19.0; bumped Gradle wrapper to 9.4.1; bumped foojay-resolver-convention to 1.1.0
+- Updated Marketplace release metadata for 2026.2.2 (`release-date=20261221`, `release-version=20262`)
+
+### Fixed
+
+- Format processors now verify the file is a Jinja2 template with custom delimiters configured before enforcing the Marketplace license, so formatting unrelated files is never blocked
+- `LicenseGate.isLicensedOrPending()` now limits the permissive null-facade window to first launch (5 seconds) and then fails closed instead of allowing null forever
+- Guarded the settings panel's `isModified()`/`reset()`/`apply()` paths against null UI fields while the unlicensed panel is displayed
+- Thread-safety hardening in `Jinja2DelimitersSettings`: removed redundant `synchronized` on `getState`; replaced reflective `copyBean` in `loadState` with explicit setters; removed null-fallback paths in getters
+- Removed silent fallback in `LicenseGate.isLicensedOrPending()` and `ensureLicensed()`
+- Replaced `catch (Throwable ignored)` in `MarketplaceLicenseChecker` with logged+rethrown exceptions
+
+### Removed
+
+- GitHub Actions workflows (replaced by crackerjack audit surface)
+- `codecov.yml` (orphaned after workflow deletion)
+- `.github/dependabot.yml` (replaced by crackerjack)
+
 ## [2026.2.1] - 2026-09-22
 
 ### Changed

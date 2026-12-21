@@ -90,6 +90,48 @@ public class CustomJinja2PreFormatProcessorTest extends BasePlatformTestCase {
         assertEquals("Standard delimiters must be untouched", standard, myFixture.getEditor().getDocument().getText());
     }
 
+    public void testProcess_doesNotTouchLicense_forNonJinjaFile() {
+        final int[] licenseCalls = {0};
+        LicenseGate.setChecker(new LicenseChecker() {
+            @Override
+            public Boolean isLicensed() { licenseCalls[0]++; return Boolean.FALSE; }
+            @Override
+            public void requestLicense(String message) { licenseCalls[0]++; }
+        });
+        LicenseGate.resetStateForTesting();
+
+        String content = "[% for item in items %]";
+        PsiFile file = myFixture.configureByText("test.txt", content);
+        CustomJinja2PreFormatProcessor processor = new CustomJinja2PreFormatProcessor();
+
+        TextRange result = processor.process(file.getNode(), file.getTextRange());
+
+        assertEquals(file.getTextRange(), result);
+        assertEquals("Formatting a non-Jinja2 file must not consult the license gate", 0, licenseCalls[0]);
+        assertEquals(content, myFixture.getEditor().getDocument().getText());
+    }
+
+    public void testProcess_doesNotTouchLicense_whenUsingStandardDelimiters() {
+        final int[] licenseCalls = {0};
+        LicenseGate.setChecker(new LicenseChecker() {
+            @Override
+            public Boolean isLicensed() { licenseCalls[0]++; return Boolean.FALSE; }
+            @Override
+            public void requestLicense(String message) { licenseCalls[0]++; }
+        });
+        LicenseGate.resetStateForTesting();
+
+        String standard = "{% for item in items %}\n{{ item }}\n{% endfor %}";
+        PsiFile file = myFixture.configureByText("test.j2", standard);
+        CustomJinja2PreFormatProcessor processor = new CustomJinja2PreFormatProcessor();
+
+        TextRange result = processor.process(file.getNode(), file.getTextRange());
+
+        assertEquals(file.getTextRange(), result);
+        assertEquals("Standard-delimiter templates must not consult the license gate", 0, licenseCalls[0]);
+        assertEquals(standard, myFixture.getEditor().getDocument().getText());
+    }
+
     public void testProcess_throwsLicenseUnavailableException_whenNotLicensed() {
         // Stub LicenseGate to deny: ensures the hard-fail contract from Task 7
         // is enforced on the PreFormatProcessor path.

@@ -39,9 +39,11 @@ public final class LicenseGate {
             // has a chance to license. After FACADE_NULL_PERMISSIVE_MS,
             // null is treated as failure (hard-fail in formatter path).
             long now = System.currentTimeMillis();
-            if (now < firstLaunchPermissiveUntilMs) return true;
-            firstLaunchPermissiveUntilMs = now + FACADE_NULL_PERMISSIVE_MS;
-            return true;  // first call: enter permissive window
+            if (firstLaunchPermissiveUntilMs == 0L) {
+                firstLaunchPermissiveUntilMs = now + FACADE_NULL_PERMISSIVE_MS;
+                return true;  // first call: enter permissive window
+            }
+            return now < firstLaunchPermissiveUntilMs;
         }
         return licensed;
     }

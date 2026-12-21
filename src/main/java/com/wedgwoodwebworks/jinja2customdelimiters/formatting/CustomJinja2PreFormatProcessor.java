@@ -28,6 +28,43 @@ public class CustomJinja2PreFormatProcessor implements PreFormatProcessor {
     @NotNull
     @Override
     public TextRange process(@NotNull ASTNode element, @NotNull TextRange range) {
+        if (LOG.isDebugEnabled()) {
+            LOG.debug("PreFormatProcessor: Processing range " + range);
+        }
+
+        PsiElement psiElement = element.getPsi();
+        if (psiElement == null) {
+            if (LOG.isDebugEnabled()) {
+                LOG.debug("PreFormatProcessor: PSI element is null, skipping");
+            }
+            return range;
+        }
+
+        PsiFile file = psiElement.getContainingFile();
+        if (file == null) {
+            if (LOG.isDebugEnabled()) {
+                LOG.debug("PreFormatProcessor: File is null, skipping");
+            }
+            return range;
+        }
+
+        // Only process Jinja2 files
+        Language fileLanguage = file.getLanguage();
+        if (!"Jinja2".equals(fileLanguage.getID()) && !fileLanguage.getID().contains("Jinja")) {
+            if (LOG.isDebugEnabled()) {
+                LOG.debug("PreFormatProcessor: Not a Jinja2 file (language: " + fileLanguage.getID() + "), skipping");
+            }
+            return range;
+        }
+
+        Jinja2DelimitersSettings settings = Jinja2DelimitersSettings.getInstance();
+        if (!settings.isUsingCustomDelimiters()) {
+            if (LOG.isDebugEnabled()) {
+                LOG.debug("PreFormatProcessor: Standard Jinja2 delimiters configured, skipping");
+            }
+            return range;
+        }
+
         // License check FIRST — must hard-fail before any work, and MUST NOT
         // be inside the outer try/catch (which would silently swallow the
         // throw). First-launch permissive (LicenseGate.isLicensedOrPending
@@ -45,35 +82,6 @@ public class CustomJinja2PreFormatProcessor implements PreFormatProcessor {
 
         try {
             if (LOG.isDebugEnabled()) {
-                LOG.debug("PreFormatProcessor: Processing range " + range);
-            }
-
-            PsiElement psiElement = element.getPsi();
-            if (psiElement == null) {
-                if (LOG.isDebugEnabled()) {
-                    LOG.debug("PreFormatProcessor: PSI element is null, skipping");
-                }
-                return range;
-            }
-
-            PsiFile file = psiElement.getContainingFile();
-            if (file == null) {
-                if (LOG.isDebugEnabled()) {
-                    LOG.debug("PreFormatProcessor: File is null, skipping");
-                }
-                return range;
-            }
-
-            // Only process Jinja2 files
-            Language fileLanguage = file.getLanguage();
-            if (!"Jinja2".equals(fileLanguage.getID()) && !fileLanguage.getID().contains("Jinja")) {
-                if (LOG.isDebugEnabled()) {
-                    LOG.debug("PreFormatProcessor: Not a Jinja2 file (language: " + fileLanguage.getID() + "), skipping");
-                }
-                return range;
-            }
-
-            if (LOG.isDebugEnabled()) {
                 LOG.debug("PreFormatProcessor: Processing Jinja2 file: " + file.getName());
             }
 
@@ -82,8 +90,6 @@ public class CustomJinja2PreFormatProcessor implements PreFormatProcessor {
                 LOG.warn("PreFormatProcessor: Document is null for file: " + file.getName());
                 return range;
             }
-
-            Jinja2DelimitersSettings settings = Jinja2DelimitersSettings.getInstance();
 
             if (LOG.isDebugEnabled()) {
                 LOG.debug("PreFormatProcessor: Using delimiters - block: " + settings.getBlockStartString() + "/" + settings.getBlockEndString() +

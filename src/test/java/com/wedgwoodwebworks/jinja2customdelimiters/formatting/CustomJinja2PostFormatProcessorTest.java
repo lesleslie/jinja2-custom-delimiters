@@ -1,5 +1,6 @@
 package com.wedgwoodwebworks.jinja2customdelimiters.formatting;
 
+import com.intellij.openapi.util.TextRange;
 import com.intellij.psi.PsiDocumentManager;
 import com.intellij.psi.PsiFile;
 import com.intellij.psi.codeStyle.CodeStyleSettings;
@@ -89,6 +90,28 @@ public class CustomJinja2PostFormatProcessorTest extends BasePlatformTestCase {
 
         PsiDocumentManager.getInstance(getProject()).commitAllDocuments();
         assertEquals("Custom delimiters must be untouched by post-processor", custom, myFixture.getEditor().getDocument().getText());
+    }
+
+    public void testProcessText_doesNotTouchLicense_forNonJinjaFile() {
+        final int[] licenseCalls = {0};
+        LicenseGate.setChecker(new LicenseChecker() {
+            @Override
+            public Boolean isLicensed() { licenseCalls[0]++; return Boolean.FALSE; }
+            @Override
+            public void requestLicense(String message) { licenseCalls[0]++; }
+        });
+        LicenseGate.resetStateForTesting();
+
+        String content = "{% for item in items %}";
+        PsiFile file = myFixture.configureByText("test.txt", content);
+        CustomJinja2PostFormatProcessor processor = new CustomJinja2PostFormatProcessor();
+
+        assertEquals(file, processor.processElement(file, new CodeStyleSettings()));
+        TextRange result = processor.processText(file, file.getTextRange(), new CodeStyleSettings());
+
+        assertEquals(file.getTextRange(), result);
+        assertEquals("Formatting a non-Jinja2 file must not consult the license gate", 0, licenseCalls[0]);
+        assertEquals(content, myFixture.getEditor().getDocument().getText());
     }
 
     public void testProcessText_throwsLicenseUnavailableException_whenNotLicensed() {

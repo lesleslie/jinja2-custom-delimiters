@@ -34,6 +34,23 @@ public class LicenseGateTest {
     }
 
     @Test
+    public void isLicensedOrPending_returnsFalse_afterFirstLaunchWindowExpires() throws Exception {
+        LicenseGate.setChecker(new LicenseChecker() {
+            @Override public Boolean isLicensed() { return null; }
+            @Override public void requestLicense(String m) {}
+        });
+        assertTrue("first call must enter the permissive window",
+            LicenseGate.isLicensedOrPending());
+
+        java.lang.reflect.Field until = LicenseGate.class.getDeclaredField("firstLaunchPermissiveUntilMs");
+        until.setAccessible(true);
+        until.setLong(null, System.currentTimeMillis() - 1L);
+
+        assertFalse("null from checker must fail closed after the permissive window",
+            LicenseGate.isLicensedOrPending());
+    }
+
+    @Test
     public void isLicensedOrPending_returnsTrue_whenCheckerReturnsTrue() {
         LicenseGate.setChecker(new LicenseChecker() {
             @Override public Boolean isLicensed() { return true; }
