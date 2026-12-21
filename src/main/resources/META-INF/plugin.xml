@@ -20,6 +20,11 @@
   ]]></description>
 
   <change-notes><![CDATA[
+    <h2>2026.2.3</h2>
+    <h3>Changed</h3>
+    <ul>
+        <li>Published a signed plugin distribution for JetBrains Marketplace (no functional changes from 2026.2.2).</li>
+    </ul>
     <h2>2026.2.2</h2>
     <h3>Changed</h3>
     <ul>

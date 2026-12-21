@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [2026.2.3] - 2026-12-21
+
+### Changed
+
+- Published a signed plugin distribution for JetBrains Marketplace (no functional changes from 2026.2.2)
+
 ## [2026.2.2] - 2026-12-21
 
 ### Changed
@@ -176,7 +182,8 @@
 
 - Initial scaffold created from [IntelliJ Platform Plugin Template](https://github.com/JetBrains/intellij-platform-plugin-template)
 
-[Unreleased]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v2026.2.2...HEAD
+[Unreleased]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v2026.2.3...HEAD
+[2026.2.3]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v2026.2.2...v2026.2.3
 [2026.2.2]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v2026.2.1...v2026.2.2
 [2026.2.1]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v1.0.3...v2026.2.1
 [1.0.3]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v1.0.2...v1.0.3
@@ -185,4 +192,3 @@
 [0.3.0]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/lesleslie/jinja2-custom-delimiters/commits/v0.1.1
-[unreleased]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v0.3.0...HEAD
