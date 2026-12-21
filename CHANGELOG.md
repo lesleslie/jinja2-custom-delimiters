@@ -125,7 +125,6 @@
   - Reduced from dozens of files to just 4 Java source files
   - Simplified approach: Pre/PostFormatProcessors handle delimiter conversion
   - Zero maintenance burden - automatically benefits from PyCharm's Jinja2 updates
-
 - **Replaced custom formatter with PyCharm Professional's Jinja2 formatter delegation**
 
   - Removed 620 lines of buggy custom formatting code
@@ -177,7 +176,13 @@
 
 - Initial scaffold created from [IntelliJ Platform Plugin Template](https://github.com/JetBrains/intellij-platform-plugin-template)
 
-[0.1.1]: https://github.com/lesleslie/jinja2-custom-delimiters/commits/v0.1.1
-[0.2.0]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v0.1.1...v0.2.0
+[Unreleased]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v2026.2.2...HEAD
+[2026.2.2]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v2026.2.1...v2026.2.2
+[2026.2.1]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v1.0.3...v2026.2.1
+[1.0.3]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v1.0.2...v1.0.3
+[1.0.2]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v1.0.1...v1.0.2
+[1.0.1]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v0.3.0...v1.0.1
 [0.3.0]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/lesleslie/jinja2-custom-delimiters/commits/v0.1.1
 [unreleased]: https://github.com/lesleslie/jinja2-custom-delimiters/compare/v0.3.0...HEAD

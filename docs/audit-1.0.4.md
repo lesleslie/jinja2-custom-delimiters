@@ -118,10 +118,10 @@ Local artifact cache at `.intellijPlatform/localPlatformArtifacts/`:
 | PY-243.26574.90 (2024.3) | Yes | Pre-v1.0.1 era, irrelevant for 1.0.4 |
 | PY-252.23892.439 (2025.2) | Yes | Lower bound of the new range |
 | PY-252.25557.178 (2025.2.x patch) | Yes | Lower bound of the new range |
-| PY-253.* (2025.3) | No | Will be fetched at Task 10 verifyPlugin time |
-| PY-261.* (2026.1) | No | Will be fetched at Task 10 verifyPlugin time |
-| PY-262.* (2026.2) | No | Will be fetched at Task 10 verifyPlugin time |
-| PY-263.* (2026.3) | No | Will be fetched at Task 10 verifyPlugin time |
+| PY-253.\* (2025.3) | No | Will be fetched at Task 10 verifyPlugin time |
+| PY-261.\* (2026.1) | No | Will be fetched at Task 10 verifyPlugin time |
+| PY-262.\* (2026.2) | No | Will be fetched at Task 10 verifyPlugin time |
+| PY-263.\* (2026.3) | No | Will be fetched at Task 10 verifyPlugin time |
 
 The IntelliJ Platform Gradle Plugin (declared in `build.gradle.kts`) handles
 fetching from JetBrains' CDN on first build. Local cache absence is **not** a
